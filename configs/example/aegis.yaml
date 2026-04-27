@@ -1,0 +1,32 @@
+app:
+  name: aegis
+  environment: dev
+
+http:
+  listen_addr: ":8080"
+
+integrations:
+  alertmanager:
+    enabled: true
+    webhook_path: /api/v1/alerts/alertmanager
+  github:
+    enabled: true
+    repo: github.com/example/checkout-api
+  slack:
+    enabled: true
+    approval_channel: "#incidents"
+  kubernetes:
+    enabled: true
+    namespace_strategy: by-incident-environment
+  tracing:
+    enabled: true
+    provider: otel
+
+automation:
+  auto_execute:
+    environments:
+      - dev
+      - staging
+    allowed_actions:
+      - restart_workload
+      - disable_feature_flag
